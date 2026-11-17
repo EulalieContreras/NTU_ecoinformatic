@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from numpy.random import default_rng
+from random import sample
 import pandas as pd
 from pandas.plotting import autocorrelation_plot
 import scipy.stats as st
@@ -12,10 +13,12 @@ from sklearn.metrics import mean_absolute_error
 from pyEDM import *
 import CyNLA
 from scipy.stats import kendalltau
+import gc
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from rpy2.robjects.packages import importr
+from joblib import Parallel, delayed
 detectBatch = importr('cpm').detectChangePointBatch
 rdollar     = importr('base').__dict__['$']
 
@@ -152,7 +155,7 @@ def run_simplex(ts, E, lib, pred, Tp=1):
     preds = Simplex(
         dataFrame=df,
         lib=lib,
-        pred=pred,
+        pred=pred, 
         E=E,
         columns="X",
         target="X",
@@ -217,7 +220,7 @@ def run_smap(ts, E, lib, pred, theta_values=theta_values, Tp=1): #to avoid too l
         results.append({'theta': theta, 'rho': rho})
     return pd.DataFrame(results)
 
-def find_best_E_ccm(df, col_lib, col_target, seed=42, samples=10): # Tp = -1 to avoid overfitting ? (make more research on that)
+def find_best_E_ccm(df, col_lib, col_target, seed=42, samples=10, Tp=-1): # Tp = -1 to avoid overfitting ? (make more research on that)
     df = df.copy().reset_index(drop=True)
     if 'date' not in df.columns:
         df.insert(0, 'date', np.arange(len(df)))
@@ -232,7 +235,7 @@ def find_best_E_ccm(df, col_lib, col_target, seed=42, samples=10): # Tp = -1 to 
             columns=col_lib,
             target=col_target,
             E=E,
-            Tp=-1,
+            Tp=Tp,
             libSizes=str(lib_size),  # libSize min max step
             sample=samples, #comment choisir cette valeur ? 
             showPlot=False, 
@@ -307,7 +310,7 @@ def final_ccm(df, col_lib, col_target, libs, Tp=0, samples=10, seed_E = 42, seed
         df_clean.insert(0, 'date', np.arange(len(df_clean)))
     df_clean = df_clean[['date', col_lib, col_target]]
     if pd.isna(E):
-        E_best = find_best_E_ccm(df_clean, col_lib, col_target, seed=seed_E, samples=samples)
+        E_best = find_best_E_ccm(df_clean, col_lib, col_target, seed=seed_E, samples=samples, Tp=Tp) #doubt if here it's better Tp=Tp ou bien Tp=-1. I put Tp=Tp at the end because otherwise I had very bad results when I was chosing Tp=-3 in the final_ccm compared to what I obtained with Tp=0 and lagged time series : this is because E is not optimised for Tp=-3 in the first case but it then raises question of overfitting
     else:
         E_best=E
     df_rho = run_ccm_bootstrap(df_clean, col_lib, col_target, E_best, libs, samples=samples, Tp=Tp, seed=seed_finale)
@@ -638,6 +641,205 @@ def Smap_prediction(df, col_lib, col_target, lib, pred, Tp=1):
         theta_best = find_besttheta(df, col_lib, col_target, lib, pred, E, Tp=Tp)
         preds = SMap(dataFrame=df, columns=col_lib, target=col_target, lib=lib, pred=pred, E=E, Tp=Tp, theta=theta_best, embedded=True)
     return preds, theta_best
+
+def filled_premium(df, col_lib, target):  # les col_lib ne doivent contenir aucun nan
+
+    fill = df[target].copy()
+    n = len(df[target])
+
+    # Recherche du premier NaN dans la cible
+    nan_positions = np.where(fill.isna().to_numpy())[0]
+    if len(nan_positions) == 0:
+        return fill
+
+    columns = col_lib.split()
+    assert not df[columns].isna().any().any(), "les col_lib ne doivent contenir aucun NaN"
+
+    if nan_positions[0] == 0:
+        print("Utilisation de filled avec mean seasonal : la cible contient un NaN dès la première ligne.")
+
+        fill_ = filled(df[target])
+        k = 0
+
+        while k < n and pd.isna(fill.iloc[k]):
+            fill.iloc[k] = fill_.iloc[k]
+            k += 1
+
+        nan_positions = np.where(fill.isna().to_numpy())[0]
+
+        if len(nan_positions) == 0:
+            return fill
+
+    first_nan = nan_positions[0]
+
+    # Indices EDM : ils commencent à 1
+    lib = f"1 {first_nan}"
+    pred = f"{first_nan + 1} {n}"
+
+    # Utiliser les valeurs déjà remplies au début de la série
+    df_work = df.copy()
+    df_work[target] = fill
+
+    E_best = find_best_E_simplex(
+        df_work, col_lib, target, lib=lib, pred=pred, Tp=0
+    )
+
+    # Calcul du remplissage saisonnier
+    seasonal_fill = filled(df[target])
+
+    lag = df_work.copy()
+    lag['target_seasonal'] = seasonal_fill.shift(1)
+
+    for i in range(len(columns)):
+        for j in range(E_best):
+            lag[f'{columns[i]}_{j}'] = df_work[columns[i]].shift(j)
+
+    # La bibliothèque commence à la première ligne où les lags sont valides
+    lib = f"{E_best} {first_nan}"
+
+    cols = [
+        column for column in lag.columns
+        if column not in {"date", target, "target_seasonal"}
+    ]
+
+    # Formation des embeddings de taille exactement E_best
+    # target_seasonal est obligatoirement présent dans chaque embedding
+
+    # Formation des embeddings de taille exactement E_best
+    # target_seasonal est obligatoirement présent dans chaque embedding
+
+    embeddings_best = []
+
+    print("E_best :", E_best)
+    print("Nombre de colonnes disponibles :", len(cols))
+
+    if E_best == 1:
+
+        embeddings_best.append("target_seasonal")
+
+    else:
+
+        if E_best > len(cols):
+            raise ValueError(
+                f"Impossible de construire des embeddings de taille {E_best} : "
+                f"il faut {E_best - 1} colonnes explicatives, "
+                f"mais seulement {len(cols)} sont disponibles."
+            )
+
+        for i in range(len(cols)):
+
+            first = f'{cols[i]}'
+
+            # Indices des colonnes sélectionnées à chaque niveau
+            col = [[i], []]
+
+            level_embeddings = [first]
+            k = 1
+
+            while k < E_best:
+
+                next_embeddings = []
+
+                for l in range(len(col[k-1])):
+
+                    for j in range(len(cols)):
+
+                        if j > col[k-1][l]:
+
+                            col[k].append(j)
+
+                            new_embedding = (
+                                level_embeddings[l] + " " + f'{cols[j]}'
+                            )
+
+                            next_embeddings.append(new_embedding)
+
+                level_embeddings = next_embeddings
+
+                k += 1
+                col.append([])
+
+                if len(level_embeddings) == 0:
+                    break
+
+            for embedding in level_embeddings:
+                embeddings_best.append(
+                    embedding + " target_seasonal"
+                )
+
+    print("Nombre d'embeddings générés :", len(embeddings_best))
+
+    if len(embeddings_best) == 0:
+        raise ValueError(
+            "Aucun embedding généré. Vérifie E_best et les colonnes disponibles."
+        )
+    print("Nombre de colonnes :", len(cols))
+    print("E_best :", E_best)
+    print("Nombre d'embeddings :", len(embeddings_best))
+
+    if E_best > len(cols):
+        raise ValueError("E_best est supérieur au nombre de variables disponibles avec target_seasonal.")
+
+    if len(embeddings_best) > 59:
+        embeddings_best = sample(embeddings_best, 60)
+
+    # Calcul des SMap un par un pour limiter la mémoire
+    best_rho = -np.inf
+    best_predictions = None
+    best_embedding = None
+
+    for embedding in embeddings_best:
+
+        theta_best = find_besttheta(
+            lag, embedding, target,
+            lib=lib, pred=pred, E=E_best, Tp=0
+        )
+
+        xmap = SMap(
+            dataFrame=lag,
+            target=target,
+            columns=embedding,
+            Tp=0,
+            theta=theta_best,
+            E=E_best,
+            embedded=True,
+            lib=lib,
+            pred=pred,
+            knn=100
+        )
+
+        predictions = xmap['predictions']
+
+        rho = predictions[
+            ['Observations', 'Predictions']
+        ].corr().iloc[0, 1]
+
+        if pd.notna(rho) and rho > best_rho:
+
+            best_rho = rho
+            best_embedding = embedding
+            best_predictions = predictions['Predictions'].to_numpy(copy=True)
+
+        del xmap, predictions
+        gc.collect()
+
+    if best_predictions is None:
+        raise ValueError("Aucun embedding n'a donné de rho valide.")
+
+    print("Meilleur embedding :", best_embedding)
+    print("Meilleur rho :", best_rho)
+
+    # Remplacement des NaN par les prédictions correspondantes
+    for i in range(first_nan, n):
+
+        if pd.isna(fill.iloc[i]):
+
+            prediction_index = i - first_nan
+
+            if prediction_index < len(best_predictions):
+                fill.iloc[i] = best_predictions[prediction_index]*0.7 + seasonal_fill.iloc[i]*0.3
+
+    return pd.Series(fill)
 
 ### function for NLA 
 

@@ -74,12 +74,16 @@ A faire :
 
 a faire : 
 
-- Tp et lag_precipitaion still in suspens 
+- Tp et lag_precipitaion still in suspens : question d'overfitting ! (cf import_function.py)
 - interpretation (demander à leo)
 - negative correlations ?
-- mail question/discusion
+- mail question/discusion ✓
 - test new data ✓
 - ajouter groundwater dans tipping point ✓
-- recalculer les lag pour chaque notebook 
+- recalculer les lag et les libs pour chaque notebook : reste les us + verification 
+- pourquoi multiview donne un resultat moins bon ? 
+- interaction monthly negatif ??? donc plus il pleut moins y a de débit quand on regarde sur le mois ??? tres bizarre ...
+- interaction negative qu'est ce que ca veur dire ? direction opposée ou bien impact négatif ? 
+- comparaison entre les  notebook !
 
 FAIRE L'INTERPRETATION : resultat beaucoup plus mitigé sur les surrogate des autres villes !! tres interessant pourrait etre dû à l'éloignement géographique des points de mesure ou bien à autre chose de nouveau, mettre tous les points sur une carte grâce au coordonnées !

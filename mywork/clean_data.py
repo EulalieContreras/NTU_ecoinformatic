@@ -322,14 +322,14 @@ rivers_us.to_csv('mywork/donnees/rivers_us.csv', index=False, sep=';')
 
 station1 = pd.read_excel('/home/eulalie/Documents/eulalie/etude/cesure/taiwan/travail/usdata/okefenokee_nwr_database/iha/regional_iha_dwlmn_okf.xlsx', '304942082213801')
 station1  = station1[['Date', 'Flow']]
-station1.columns = ['date', 'mean_flow']
+station1.columns = ['date', 'depth']
 station1['city'] = 'fargo'
 station2 = pd.read_excel('/home/eulalie/Documents/eulalie/etude/cesure/taiwan/travail/usdata/okefenokee_nwr_database/iha/regional_iha_dwlmn_okf.xlsx', '310706082155101')
 station2  = station2[['Date', 'Flow']]
-station2.columns = ['date', 'mean_flow']
+station2.columns = ['date', 'depth']
 station2['city'] = 'ware'
 
-gw_us = pd.DataFrame({'date': station1['date'], 'mean_flow': station1['mean_flow'], 'city':'fargo'})
+gw_us = pd.DataFrame({'date': station1['date'], 'depth': station1['depth'], 'city':'fargo'})
 gw_us = pd.concat([gw_us, station2], ignore_index=True, join='outer')
 
 gw_us['date'] = pd.to_datetime(gw_us['date'], errors='coerce')
@@ -341,7 +341,7 @@ for station in gw_us['city'].unique():
     sous_df = gw_us[gw_us['city'] == station]
     date_range = pd.date_range(start=sous_df['date'].min(), end=sous_df['date'].max(), freq='D')
     missing_dates = date_range[~date_range.isin(sous_df['date'])]
-    missing_rows.append(pd.DataFrame({'city': station, 'date': missing_dates, 'mean_flow': np.nan}))
+    missing_rows.append(pd.DataFrame({'city': station, 'date': missing_dates, 'depth': np.nan}))
 gw_us = pd.concat([gw_us] + missing_rows, axis=0, ignore_index=True)
 gw_us = gw_us.sort_values(by=['city', 'date']).reset_index(drop=True)
 
