@@ -1,0 +1,513 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Police Times New Roman partout ----------
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---------- Interligne 1,5 ----------
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- Marges ----------
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% ---------- Notes de bas de page (APA, size 10, Times, alignées) ----------
+\usepackage{footmisc}
+\setlength{\footnotemargin}{1em}        % espace entre l'indice et le texte
+\renewcommand{\footnotelayout}{%
+    \fontsize{10pt}{12pt}\selectfont}   % taille 10, interligne 1,2
+
+% ---------- Hyperliens ----------
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=red}
+
+% Préambule
+\usepackage{xurl}   % ou url, déjà chargé via hyperref
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+
+% ============================================================
+%   HIÉRARCHIE : I centré / A indenté / 1 normal / 1.1 normal
+% ============================================================
+\usepackage{titlesec}
+\setcounter{secnumdepth}{4}
+
+% --- Section I, II : CENTRÉ, size 16, GRAS ---
+\titleformat{\section}[block]
+    {\normalfont\bfseries\fontsize{16pt}{20pt}\selectfont\centering}
+    {\thesection.}{1em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.5ex minus .2ex}{1ex plus .2ex}
+
+% --- Sous-section A, B : size 14, GRAS, indenté ---
+\titleformat{\subsection}[block]
+    {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+    {\thesubsection.}{0.6em}{}
+\titlespacing*{\subsection}{0.5cm}{1.5ex plus 0.5ex minus .2ex}{0.8ex plus .2ex}
+
+% --- Sous-sous-section 1, 2, 3 : size 12, NORMAL ---
+\titleformat{\subsubsection}[block]
+    {\normalfont\fontsize{12pt}{14pt}\selectfont}
+    {\thesubsubsection.}{0.6em}{}
+\titlespacing*{\subsubsection}{1.0cm}{1ex plus 0.5ex minus .1ex}{0.5ex plus .1ex}
+
+% --- Niveau 1.1, 1.2 : size 12, NORMAL ---
+\titleformat{\paragraph}[block]
+    {\normalfont\fontsize{12pt}{14pt}\selectfont}
+    {\theparagraph.}{0.6em}{}
+\titlespacing*{\paragraph}{1.5cm}{0.8ex plus 0.3ex minus .1ex}{0.4ex plus .1ex}
+
+% --- Schéma de numérotation automatique ---
+\renewcommand{\thesection}{\Roman{section}}                          % I, II, III
+\renewcommand{\thesubsection}{\Alph{subsection}}                     % A, B, C
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}             % 1, 2, 3
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}   % 1.1, 1.2
+
+% ============================================================
+%   FIGURES & TABLEAUX : "Fig 1", "Table 1"
+% ============================================================
+\usepackage{caption}
+\DeclareCaptionLabelFormat{custom}{#1~#2}
+\captionsetup[figure]{labelformat=custom, font={normalsize}, labelsep=period}
+\captionsetup[table]{labelformat=custom, font={normalsize}, labelsep=period}
+\renewcommand{\figurename}{Fig}
+\renewcommand{\tablename}{Table}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+\begin{document}
+
+% ---------- Titre : bold, size 18, centré ----------
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont \textbf{A study of the interaction between groundwater and  streamflow throung empirical dynamic modeling}}
+\end{center}
+
+\vspace{1em}
+
+% ============================================================
+%   Hiérarchie : gras jusqu'à A, normal à partir de 1
+% ============================================================
+\section{Introduction}          % I. centré, GRAS
+
+\hspace{\parindent}
+In the context of climate change, pollution \footnote{document sur le fait quand le niveau réduit ca augmente la pollutoin} and overpopulation \footnote{augmentation de la consommation de l'eau avec augmentation de la population en particulier en Afrique qui est un continent plutôt sec}, good quality water is becoming a scarce ressource and it's now vital to have a better understanding this ressource in order to prevent and to predict its evolution. 
+However, this study is very difficult because rivers and groundwater that are the main water ressources form part of a highly multivariable and non-linear system. In order to create reliable model of this ressource, hydrologists have to face a lot of challenge : 
+\begin{itemize}
+    \item little-known or hard to measured interactions such as the link with some weather variables (atmospheric pressure or evapotranspiration)\footnote{document sur les rivieres \label{fn:rivieres}}, with the state of the montains and glaciers from which the water can come from, with the inacessible water ressources in the underground or far stream that actually have connections with the ressource under study\footnote{document sur le lien causalité des eaux non connectées}, the influence of the nature of the soil and the chemistry of the stream\footref{fn:rivieres}, ... 
+    \item the dynamic of the ressource is very context dependant evolving with season, geography, nature of the ground, presence of other affluents and internal cycle of the rivers and groundwater \footref{fn:rivieres}
+    \item hysteris behaviour because of lag effects (time needed for the rain to enter the ground), inertia due to the size of the reservoir, modification of the nature of the ground after drought or flood, ...
+    \item thresholds or saturation effects due to the size of the reservoir or tipping points of other environmental variable such as humidity, ... \footnote{document sur NLA\label{fn:NLA}}
+    \item topography specificity of certain ressources (stream or aquifere) like underground holes that can add other non linearity \footref{fn:rivieres}
+\end{itemize}
+
+All of these elements make the use of Empirical Dynamic Modeling (EDM) very relevant to study the dynamic of these systems.
+The aim of this work is to analyze more specifically the causality link between rain, underground water and rivers in differents seasons and geographical context, inspired by the work of BLABLAAAAA \footref{rivieres} on the interactin between rivers and groundwater.
+Today, most of the work analysing this interaction rely on very complex modeling or linear causal inference method that cannot reach perfect prediction \footref{fn:rivieres}, that's why non linear method such as Convergent Cross Mapping (CCM) have been considered, and this study try to apply this method to new hydrological system.  \footnote{EDM for beginners\label{fn:EDM}} \footref{fn:rivieres}  \footnote{Sugiraha\label{fn:sugihara}}
+
+\section{Methods}                               % II. centré, GRAS
+
+\subsection{Data}
+
+\hspace{\parindent}
+Public Data from France and Unites State of America (USA) have been used for this work. 
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{} p{3.2cm} p{3.2cm} p{3.2cm} p{2.4cm} p{2.4cm} @{}}
+        \hline
+        \textbf{Variable} & \textbf{French source} & \textbf{USA source} & \textbf{French unit} & \textbf{USA unit} \\ \hline
+        Precipitation       & Météo-France          & NOAA NCEI           & $mm$                & $mm$              \\ \hline
+        Evapotranspiration  & Météo-France          &                     & $mm$                &                   \\ \hline
+        Groundwater level   & ADES (SIE)            & USGS \footnote{Buell, G.R., Gurley, L.N., Calhoun, D.L., and Hunt, A.M. (2017) Five hydrologic and landscape databases for selected National Wildlife Refuges in Southeastern United States: U.S. Geological Survey Open--File Report 2017--1018, 366 p. Retrieved from \url{https://doi.org/10.3133/ofr20171018} \label{fn:usdata}}    & altitude in $m$     & depth in $ft$     \\ \hline
+        Streamflow          & Hub'Eau               & USGS \footref{fn:usdata}              & flow in $m^3/s$     & flow in $ft^3/s$  \\ \hline
+    \end{tabular}
+    \caption{Data sources and units : NOAA is the National Oceanic and Atmospheric Administration, NCEI is the National Centers for Environmental Information, ADES is the \textit{Accès aux Données d'Essai de Souterrain}, SIE is the \textit{Système d'Information sur l'Eau} and USGS is the United States Geological Survey}
+    \label{tab:data}
+\end{table}
+
+The data in France are focus on the catchment area of the river called the \textit{Sorgues} that takes its source at \textit{Fontaine de Vaucluse} which is the biggest largest spring of mainland France and is a karst aquifer situated in a particularly arid and agricultural region (\textit{Vaucluse}).
+The data in the USA are located in \textit{Okefenokee National Wildlife Refuge} in Florida, the largest refuge of the east coast. This swamp feeds two different the \textit{Suwannee} and the \textit{St Marys} through two different springs but from the same hydrological unit. This configuration is also very intersting by comparing the stream of these two rivers. 
+It is important to notice that the two places under study are therefore extremely different environment. 
+Another noticeable element in the Table \ref{tab:data} is that the groundwater values for France are the altitudes of the aquifere so the bigger the values the closer to the surface the underground water is and the more water is in the aquifere, in opposition to USA groundwater datas that correspond to the depth of the underground water with opposite conclusions.
+Furthemore, the main point for the measurement point for groundwater is deeper in the ground in \textit{Okefenokee} (\textit{Fargo}) than in \textit{Vaucluse} (\textit{Thor}). The datas from \textit{Fargo} are the true depths of the deep aquifere of the region while the datas in \textit{Thor, Vaucluse} correspond to the altitude of a more superficial groundwater table while still in link with the deeper aquifere of \textit{Fontaine de Vaucluse}. Therefore the observed phenomenum should be different in the two points : more variability, outputs, inputs and interactions in the case of the groundwater level in \textit{Thor} with also more difficulties to interpret the results and more delay with maybe less interaction in the case of \textit{Fargo, Okefenokee}.
+Finally we can point out on Fig \ref{fig:francepoints} and Fig \ref{fig:usapoints} the difference in scope: the French study focuses on a much smaller area than the US study. For both France and the US, a vantage station for each variable (precipitation, river flow and groundwater level) has been studied more deeply studied. For efficiency, the other stations are not analyse as deeply and would be used only for comparison with the first measurement points, some of the results of the first stations have therefore been extended to the other points of measurement. In the case of France, this new studied station are new groundwater level measurement points. For the USA, there are new river flow measurement points with their weather stations associated. 
+In the french analysis, data from a different period on the vatange station has also been studied for comparison. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/carte_fdv.jpg}
+    \caption{Measurement points in \textit{Fontaine de Vaucluse}: green is the streamflow, blue the groundwater and brown the weather measurement points}
+    \label{fig:francepoints}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/carte_us.jpg}
+    \caption{Measurement points in \textit{Okefenokee}: green is the streamflow, blue the groundwater and brown the weather measurement points. \textit{Fargo} has both a groundwater statino and weather one}
+    \label{fig:usapoints}
+\end{figure}
+
+\hspace{\parindent}
+The geological context (Fig \ref{fig:geology}) of both site is important to understand the interactions involving groundwater variables. For both system, the ground is made of young soil at the surface with variable permeability. In the underground, the ground is made of the same rocks that outcrop at higher altitudes. 
+In \textit{Okefenokee}, the deep ground separating the surface water and the deep aquifere is made of clay with a very weak permeability, while it is made of limestone in \textit{Vaucluse} with strong permeability because it is structure as a karstic aquifere. However, as said earlier, the station in \textit{Thor, Vaucluse} monitors in reality the exchange between surface waters and an upper watertable separated by a ground with variable permeability.
+So, the groundwater station of \textit{Fargo, Okefenokee} being much deeper than the one in the \textit{Thor, Vaucluse}, therefore the water in \textit{Fargo} need to flow through deeper and more impermeable soil than in \textit{Thor, Vaucluse}.  
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/final/a (1).png}
+    \caption{Geological context: \textit{Okefenokee} on the left and \textit{Vaucluse} on the right.}
+    \label{fig:geology}
+
+    \begin{minipage}{0.85\textwidth}
+        \footnotesize
+        \textbf{Sources:}
+
+        \textit{Okefenokee:} USGS The National Map: National Boundaries Dataset, 3DEP Elevation Program, Geographic Names Information System, National Hydrography Dataset, National Land Cover Database, National Structures Dataset, and National Transportation Dataset; USGS Global Ecosystems; U.S. Census Bureau TIGER Line data; USFS Road data; Natural Earth Data; U.S. Department of State HIU; NOAA National Centers for Environmental Information. Data refreshed September 4, 2026-v1.2; USGS National Map 3D Elevation Program 3DEP, October 27, 2026; USGS; Garrity, C.P. and Soller, D.R.; USGS The National Map: National Hydrography Dataset. Data refreshed September 2026-v1.1; USGS The National Map: 3D Elevation Program. Data refreshed October 2026.
+
+        \textit{Vaucluse:} Bureau de Recherches Géologiques et Minières (BRGM) and Institut National de l'Information.
+    \end{minipage}
+\end{figure}
+
+\hspace{\parindent}
+It is also important to notice the major meteorological event that occured during the time the data collected in order to have a correct interpreation of them as well as the classic behaviour that we can observe for the interaction between weather and underground water. The river flow and the groundwater level both follow a annual periodic signal that synchronize with the rain of autumn and the drought of the summer months. We can then classically observe minimum of altitude of the groundwater at the end of summer after a exponentially decreasing and the maximum at the end of the winter after a recharge with a steap slope.
+Furthermore, it can be notices that groundwater has a strong inertia and a strong delay, and so the effect of long and sever drougths can be detected even a few years after the end of the drought. Regarding other extreme event, the strong floods are excepted after long or strong rain with a particular sensibility right after a drought or at the end of autumnn when the ground is already saturated by the rain. To this known phenomenum, a lot of variables and dynamics, time and geographically specific are expected to enter the equation. 
+Finally, it is expected to notice alternation between long drought and short and intense humid event and to observe an increasing of the lenght and intensity of the drought event with the climate change.
+
+In \textit{Fontaine de Vaucluse} \footnote{Centre de Ressource et d’Innovation pour l’Irrigation et l’AgroMétéorologie en Région Sud, Retrieved from \url{https://criiamsud.fr/fiche_informations/nos-missions} \label{tendancyfrance}} (France), between 2004 and 2013, the meteorologist observe a drought from 2003 to 2007 with a peak in 2007 and residual effects and low-water until 2009. This drought was followed by a rather rainy period until 2010-2011 with regular floods during this two years even though the water level was still low until 2009. The return of rain after the drought causes a important flood in 2008. Starting in the winter 2011-2012, the drought return very strongly until 2014 with a short and intense humid episode in 2013 and a strong flood during the autumn of 2012 after a particularly dry winter. 
+The period between 2016 and 2024 starts with two years of drought and a return of normal rain and humidity in 2018. 2019 is a complicated year with very exceptionnally dry months in the beginning of the year and during the summer but very strong precipitation in autumn that caused the "flood of the century". 2020 was a more moderated year, a bit dry years with still floods. 2021 announced the return of extreme droughts. 2022 is spectacularly hot year and also dry, and 2023 saw a exceptionnally long drought of nine months with floods before and after this event. 2024 was once again a very hot and dry year and ended with flood causing a natural catastrophee in september. 2019, 2022, 2023 and 2024 are all year of new records : record of temperature, precipitation or drought!
+
+In \textit{Okefenokee} \footnote{Thom, T.A., K.J. Hunt, and J. Faustini. 2015. Water Resource Inventory and Assessment (WRIA):
+Okefenokee National Wildlife Refuge, Ware, Charlton, and Clinch Counties, Georgia and Baker
+County, Florida. U.S. Fish and Wildlife Service, Southeast Region. Atlanta, Georgia. 113 pp. +
+appendices. \label{tendancyus}} (US), between 1985 and 1999, there was a strong drought from 1985 to 1990 with a sever peak in 1989 and a quite humid year in 1986. This drought was stopped buy the year flood in 1991 and 1992. From 1991 to 1997 the data are considered to be normal with still three major events : one fire in June 1993, a strong flood in late summer 1993 and a tropical storm in spring 1994. 1998 is the more humid year of the time series, with rain above the average causing important flood in February and March. Finally 1999, marks the start of a new severe drought.
+The period between 2002 and 2011, starts in 2002 with the end of the drought started in 1999 and with 2003 as a very humid year with rain above the average. 2004 and 2005 are both considered as "normal" years avene though 2005 saw a lot of storms, helping to get the water level back to the normal. 2006 is the beginning of a 6 years drought (until 2012) with a very big fire in July 2007 and a short humid event in 2009 that leads to a strong flood in October that will last a bit. The peak of the drought is in 2011 with the absolute minimum of river flow ever measured in Okefenokee. 
+
+\subsection{Background}
+
+\hspace{\parindent}
+There are several methods to study non-linear relationships and Empirical Dynamics Modelling (EDM) is interesting because it is a method that do not require any assumptions on the equations or the models followed by the system. EDM is based on the Taken's theorem that proves that the attractor of a system can be approximate using the lags of one or several variables without the need to have a complete description of the system (Takens, 1981). 
+EDM can be used to measure the non-linearity and the dimension, to forecast and to evaluate interactions between variables. \footref{fn:EDM} \footref{fn:sugihara}
+Once the attractor’s shadow has been reconstructed by the variables and their lags, we can then use it to make predictions: starting from a given point, it is possible to calculate that point’s future behaviour either by using the future behaviour of its nearest neighbours (Simplex algorithm), or by performing a weighted local regression by using the S-map algorithm. 
+When using these these algorithms we need to define two parameters : the embedding dimension $E$ and the non-linear coefficient $\theta$. The emebdding  dimension corresponds to the number of parameters needed to reconstruct a shadow attractor with the optimal prediction. The non-linear coefficient is only used in S-map and comes from its weighting function in the regression : 
+
+\begin{equation}
+  w(d) = \exp\!\left(-\theta\,\frac{d}{d_m}\right),
+\end{equation} 
+\centerline{where $d_m$ is the mean distance and $d$ the distance between the point under study and the library poitns}\newline
+
+The more $\theta$ is important and the more the regression is local and so the more non linear is the system. If $\theta=0$ the system is linear.
+
+\hspace{\parindent}
+Library can be organised in different kind of attractors: univariate embedding when only one variable and several lag of this variable is used, multivariate embedding with several variables and no lags or multiview embedding that mix and compute the mean of different multivariate combination with both lags and different variables. These embeddings can then be used for prediction when applying on them S-map or Simplex algorithm 
+The power of prediction of the Simplex algorithm can also be used for studying the effect of the pertubation of one parameter on the others by making prediction with altered datas in the library.
+Finally, one can also use the attractor of one variable to predict another one through Simplex algorithm and with different size of library, it is said that one variable cross-mapped the other one. If the performance of this prediction increase with the size of the library and if the correlation between predicted and observed reach a certain value we can say that there is a causal link between them. For example, if one try to predict a variable X using the attractor of the variable Y and S-map algorithm. If the results is positive, the variable X caused the variable Y because the variable Y contains enough footprints of the variable X to reconstruct it. This method is called Convergent Cross-Mapping (CCM)
+With the S-map algorithm (MDR-Smap) it is also possible to compute the instant jacobian at each state and for the interaction between each variables, therefore allowing us to effetcively characterize the influence strenght and this evolution through time of the causality links detected by CCM. \newline
+
+\hspace{\parindent}
+The Nested Library Analysis (NLA) is a method based on EDM developped by Yong Jin H. \footref{fn:NLA} to detect, \textit{a posteriori}, tipping points in the system. Tipping points have been defined in the 6th ISSP report as the point where the system dynamic restructures itself, so that this is not possible to go back to the same state even if the parameters are restored the same as before\footnote{GIEC \label{GIEC}}, so from a mathematical point of the view this is the switch to a new attractor. These points are a very important notion because this is one of the core element to understand the evolution of the system under climate change. 
+To detect the tipping points, the NLA computes the S-map algorithm used for one step foward forecast (only the last point is the predictee and the whole times series is the library) on nested library sizes. The performance of the prediction is evaluated on each nested library : the minimum of the RMSE and the maximum of the correlation ($\rho$) corresponds to the estimated tipping points.  
+Indeed if the system's attractor do change, the new points added to the S-map algorithm should mislead the system and so decrease the performance of the prediction.
+
+\hspace{\parindent}
+All of these elements show how much information the EDM can bring and how much it can achieve. Coupled with mechanistic interpretation and with complementary method analysis it could enable us to have a better understanding of hydrological systems' dynamic. 
+
+\subsection{Tools}
+
+All my work can be find on my github repository \footnote{github\label{fn:github}}. The study has been separated in five notebooks : 
+
+\begin{itemize}
+    \item a study of the optimal and most rigourous way to preprocess the data in \texttt{process.ipynb}
+    \item a study of the interactions between precipitation (P), groundwater altitude (GWA) and stream flow (SF) in France in \texttt{hydrography\_notebook.ipynb}
+    \item the same study with a different choice of preprocessing of the data in \texttt{different\_preprocess.ipynb}
+    \item a study of the interactions between evapotranspiration (ET), groundwater altitude (GWA) and streamflow (SF) in France in \texttt{PET\_interaction.ipynb}
+    \item a study of the interactions between precipitation (P), groundwater depth (GWD) and streamflow in the US in \texttt{us\_data.ipynb}
+\end{itemize}
+
+All the functions used in the notebook are present in the document \texttt{import\_function.py}
+ 
+Each of them follow the same protocol : 
+
+\begin{enumerate}
+    \item Cleanning of the data through \texttt{clean\_data.py} and then preprocess in each notebooks base on \texttt{process.ipynb}
+    \item Computing of the best embedding dimension ($E$) and of the non-linear coefficient ($\theta$)
+    \item Prediction with different type of embeddings 
+    \item Research of causality links with CCM and Surrogate
+    \item Evaluation of the influence strenght of those links
+    \item Comparison of this result to different measurement points
+    \item Exploration of the evolution under pertubations and research of tipping point with NLA  
+\end{enumerate}
+
+\hspace{\parindent}
+Note that, to improve computational performance and ensure compatibility with all modules, particularly NLA, this study uses pyEDM \textit{version 1.5.0}, which is based on a C++ implementation with Python bindings.
+Since the function \textit{Surrogate} is not present in this version, a C++ version of this function have been recreated based on the latest version of pyEDM \textit{version 2.5.8}. 
+Furthermore, this version is not able to deal with the \textit{NaN}, and so this holes have been filled based on three techniques : linear interpolation for wholes under three days to avoid too complex computation, seasonal mean in the case of uncertainty/lack of the causal variables or the methodology developped in "Repairing gaps in ecological time series." of Carpenter, D. and all. \footnote{Carpenter, D., et al. (2025). "Repairing gaps in ecological time series." Methods in Ecology and Evolution 16(3): 573–583.}
+
+\hspace{\parindent}
+During the study, the effect of the sampling frequency of the data (daily, weekly or monthly data) as well as of the preprocess especially the removal or not of the seasonality during the protocol (implying different strategies of surrogate's creation) have been evaluated. For both preprocess protocols (keeping or removing the seasonality), the best preprocess models (additive or multiplicative tendancy and addtive or multiplicative seasonality) has been chosen based on three requirements : the RMSE (Root Mean Square Error) of the residues, the frequency analysis of the residues for the seasonality and the value around the residues oscillate.
+For the two types of preprocess (deseason or not) there is at least normalization and removal of the tendancy. This study focus on the results of the data preprocessed without removing the seasonality of the data but instead taking it into account in the compute of the surrogate datas.
+To avoid overfitting in the case of simple S-map or Simplex predicition, the first third of the time series is used as a library and the second third is used as the predictee for computing the best embedding dimension $E$ and the non-linear coefficient $\theta$ while the last third is used as the predictee for the final prediction algorithm with the two first thirds being the library.
+
+\section{Results}
+
+\subsection{Characteristic of the system}
+
+\subsubsection{Embedding dimension and Non-linear coefficients}
+
+\hspace{\parindent}
+The variables observed in France for both period 2004-2013 and 2016-2024 are : precipitation, evapotranspiration, streamflow and groundwater level for four different stations.
+First analysis of the complexity of these four variables can be read in the Table \ref{tab:thetaFrance}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{} p{3.0cm} p{3.5cm} p{2.3cm} p{2.3cm} p{2.3cm} @{}}
+        \hline
+        \textbf{Variable}   & \textbf{Stations}         & \textbf{Period}     & \textbf{Embedding dimension ($E$)} & \textbf{Non-linaar coefficient ($\theta$)} \\ \hline
+        Precipitation       & Isle-sur-la-Sorgue    & 2004-2013           & 3                                  & 0.55                                       \\ \hline
+        Precipitation       & Isle-sur-la-Sorgue    & 2016-2024           & 2                                  & 1.52                                       \\ \hline
+        Evapotranspiration  & Isle-sur-la-Sorgue    & 2004-2013           & 6                                  & 2.19                                       \\ \hline
+        Evapotranspiration  & Isle-sur-la-Sorgue    & 2016-2024           & 5                                  & 2.12                                       \\ \hline
+        Streamflow          & Fontaine de Vaucluse  & 2004-2013           & 2                                  & 1.70                                       \\ \hline
+        Streamflow          & Fontaine de Vaucluse  & 2016-2024           & 2                                  & 0.87                                       \\ \hline
+        Groundwater level   & Thor                  & 2004-2013           & 2                                  & 2.55                                       \\ \hline
+        Groundwater level   & Thor                  & 2016-2024           & 3                                  & 0.0 --> linear                             \\ \hline
+        Groundwater level   & Monteux               & 2004-2013           & 5                                  & 2.1                                        \\ \hline
+        Groundwater level   & Entraigues            & 2004-2013           & 2                                  & 2.20                                       \\ \hline
+        Groundwater level   & Le Pontet             & 2004-2013           & 2                                  & 0.28                                       \\ \hline
+    \end{tabular}
+    \caption{Embedding dimension and Non-linear coefficients in \textit{Fontaine de Vaucluse}}
+    \label{tab:thetaFrance}
+\end{table}
+
+\hspace{\parindent}
+The variables observed in USA for the period 1985-1999 are : precipitation for three stations, streamflow for three different stations and groundwater level for only on station.
+First analysis of the complexity of these three variables can be read in the Table \ref{tab:thetaUSA}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{} p{3.0cm} p{3.5cm} p{2.3cm} p{2.3cm} p{2.3cm} @{}}
+        \hline
+        \textbf{Variable}   & \textbf{City}         & \textbf{Period}     & \textbf{Embedding dimension ($E$)} & \textbf{Non-linaar coefficient ($\theta$)} \\ \hline
+        Precipitation       & Fargo                 & 1985-1999           & 4                                  & 0.71                                       \\ \hline
+        Precipitation       & Mcclenny              & 1985-1999           & 9                                  & 1.9                                        \\ \hline
+        Streamflow          & Fargo                 & 1985-1999           & 2                                  & > 3.0 (highly non linear)                  \\ \hline
+        Streamflow          & Mcclenny              & 1985-1999           & 2                                  & > 3.0 (highly non linear)                  \\ \hline
+        Groundwater level   & Fargo                 & 1985-1999           & 3                                  & 1.11                                       \\ \hline
+    \end{tabular}
+    \caption{Embedding dimension and Non-linear coefficients in \textit{Okefenokee}}
+    \label{tab:thetaUSA}
+\end{table}
+
+\subsubsection{Lag and time step}
+
+\hspace{\parindent}
+The lag between two variables corresponds to the delay needed for a variable to influence another. 
+It can be measured through the computing of the CCM with different lag, the CCM with the performance ($\rho$) owns the right lag. 
+Before analysing the causality the lag has been optimised in order to have better performances and more accurate results. The optimisation is therefore computed on presumed interaction that we will verify later in this study.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/final/ccm.png}
+    \caption{CCM for measuring lags between variables in \textit{Vaucluse} with weather station in \textit{Isles sur la Sorgue}, groundwater station in \textit{Thor} and river station in \textit{Fontaine de Vaucluse} between 2004-2013}
+    \label{fig:ccmfrance}
+\end{figure}
+
+\hspace{\parindent}
+Based on the Fig. \ref{fig:ccmfrance} and Fig. \ref{fig:ccmusa} , it can be considered that the precipitation influence the river flow or undeground water level with a delay of 3 days for both the french and american hydrological system. This delay could represents the time need for the rain to reach the reservoirs through run-offs and superficial or deeper infiltrations.
+The evapotranspiration is influencing the river flow and groundwater level with a delay slightly superior to rain of 5 days.  
+In \textit{Vaucluse}, the interaction between groundwater and streamflow is instantaneous (<24h) in both direction for all the groundwater stations : \textit{Thor, Entraigues} and \textit{Monteux}. In \textit{Fargo, Okefenokee}, the interaction has 10 days lag in the direction river influence groundwater level and 30 days in the other direction. This last result is consistant with previous studies on this system \footnote{HYDRAULIC EVIDENCE FOR VERTICAL FLOW FROM OKEFENOKEE SWAMP
+TO THE UNDERLYING FLORIDAN AQUIFER IN SOUTHEAST GEORGIA
+Susannah Kitchens' and Todd C. Rasmussen }. For the delays of the relationship between rain and surface or ground water we can approximate the same delays for every location and period because of the last result and considering this a value a bit less context dependant. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/final/ccmus.png}
+    \caption{CCM for measuring lags between variables in \textit{Okefenokee} with weather, river and groundwater stations in \textit{Fargo} between 1985-1999}
+    \label{fig:ccmusa}
+\end{figure}
+
+In the rest of the study, these delays has been integrated to the data in question with their respective lags. It has been supposed that the same delay applied at different time period for the same stations. 
+
+\hspace{\parindent}
+Another kind of time control that can be optimised in the study is the time step that is used to analyse the data.
+Indeed the results that can be obtained with daily, weekly and monthly can be quiet different because of the inner time scale of some dynamics that might not be recovered with lag analysis and need to have aggregated data for a better detection. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/final/delayfrance.png}
+    \caption{CCM with different aggregation in \textit{Vaucluse} with weather station in \textit{Isles sur la Sorgue}, groundwater station in \textit{Thor} and river station in \textit{Fontaine de Vaucluse} between 2004-2013}
+    \label{fig:delayfrance}
+\end{figure}
+
+\hspace{\parindent}
+Based on the Fig. \ref{fig:delayfrance} and Fig. \ref{fig:delayusa} , it can be considered that in \textit{Vaucluse}, the best time step for all the interactions between river and groundwater is daily data and this result is consistant with the instantaneous influence detected with the lag study. This coherence can also be found in the american results where the influence of river on groundwater is optimized with monthly time step whil this is optimized for weekly time step for the influence of groundwater level on streamflow.
+The results for the interactions involving precipitation is less consistent with interactions being optimised for either weekly or daily that. This is still coherent with the previous results. However, it is noticeable to see that the evapotranspiration (pet) CCM results seems to be optimised for monthly time step while having a lag of 3 or 5 days. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/final/delayus.png}
+    \caption{CCM with different aggregation in \textit{Okefenokee} with weather, river and groundwater stations in \textit{Fargo} between 1985-1999}
+    \label{fig:delayusa}
+\end{figure}
+
+\subsection{Interaction and causality links}
+
+\subsubsection{Multiview embedding}
+
+\hspace{\parindent}
+A first approximation of the causality links can be detected through multiview embedding. The combination of the variables and their lags that gives the best performances can be a hint on which variables influence the one that we are trying to predict and which what lag. 
+
+\begin{itemize}
+    \item The best view for predicted streamflow is : ($mean_flow(t-0), mean_flow(t-1), mean_flow(t-2)$)
+    \item The best view for predicted groundwater level is : ($groundwater_level(t-0), groundwater_level(t-1), precipitation(t-0)$) or ($groundwater_level(t-0), groundwater_level(t-1), evapotranspiration(t-0)$)
+\end{itemize}
+
+Unfortunately, these results do not able us to get real hints on which variables are going to be important influence on groundwater level and stream flow. 
+
+\subsubsection{Convergent Cross Mapping and Surrogate}
+
+For CCM, $T_p$, the interval of prediction is chosen to be equal to $-1$ during the optimisation of the embedding dimensions $E$ to avoid overfitting and equal to $0$ during the final run. 
+\hspace{\parindent}
+To estimate the significancy of the CCM performance (correlation between observed and predicted values, $\rho$) for each direction of the two variables and declare the existence of a causality links three characteristics need to be encounter  :
+\begin{itemize}
+    \item the performance of the CCM is increasing with the size of the library, knowing that for each size there is 50 samples drawn and evaluated. This number of 50 has been chosen by making compromise between accuracy and computing performance. 
+    \item the performance of the CCM need to be superior to the cross-correlation between the two variables
+    \item the p-value computed with the surrogate algorithm need to be inferior to $\alpha = 0.05$ : $pvalue < 0.05$. When it was relevant and To account for multiple testing across all analyzed variable pairs, the surrogate p-values are corrected using the Benjamini--Hochberg procedure controlling the False Discovery Rate (FDR). After sorting the $m$ p-values in ascending order, a hypothesis at rank $i$ is declared significant if $p_{(i)} \leq \frac{i}{m} \cdot 0.05$.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/final/surr.png}
+    \caption{CCM between flow and rain being (without deseason with lag and ebisuzaki for surrogate method)}
+    \label{fig:examplesurrogate}
+\end{figure}
+
+The minimum value for the pvalue is 0.0125 because the number of surrogate is equal to $N_{surrogate} = 79$ and $pvalue = \frac{N_{r > \rho_{CCM}} + 1}{N_{surrogate} + 1}$ (where $ \rho$ is the CCM performance of the original time series and $N_{r > \rho_{CCM}}$ the number of surrogate who gets better CCM performance than the original series)
+A causal links exists of it respects the three conditions presented in paragraph Tools : increasing, superior to cross corelation ($Z_{score}>0$) and $pvalue < \alpha_{BH}$. After that the strenght of this influence can be evaluated. 
+In this paragraph the "strenght" of the link (+ or -) is just evaluated with the Z-score between the final CCM performance and the cross correlation between the two time series : $Z_{score} = \frac{\Delta}{\sqrt{2/(n-3)}}$ where $\Delta = \rho_{CCM} - \rho$ and $n$ is the lenght of the time series. 
+
+\hspace{\parindent}
+As an example, the figure Fig \ref{fig:examplesurrogate} can 
+A summary of the results can be found in Table \ref{tab:surrogateVaucluse} for the \textit{Vaucluse} and in Table \ref{tab:surrogateUS} for \textit{Okefenokee}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabularx}{\textwidth}{@{}
+        >{\raggedright\arraybackslash}p{1.8cm}
+        >{\raggedright\arraybackslash}p{1.8cm}
+        >{\raggedright\arraybackslash}X
+        >{\centering\arraybackslash}p{0.9cm}
+        >{\centering\arraybackslash}p{1.3cm}
+        >{\centering\arraybackslash}p{1.3cm}
+        >{\centering\arraybackslash}p{2.8cm}
+        >{\centering\arraybackslash}p{2.9cm}
+        @{}}
+
+        \hline
+        \textbf{Variable 1} & \textbf{Variable 2} & \textbf{City} & \textbf{Period} & \textbf{P-value 1 $\rightarrow$ 2} & \textbf{P-value 2 $\rightarrow$ 1} & \textbf{Causality link} & \textbf{($\rho_{CCM_{max}}, Z_{score})$}\\ \hline
+
+        Precipitation & Streamflow & \textit{Fargo-Fargo} & 1985 1999 & 0.0125 & 0.5625 & Unidirectional (+) & 1->2 (0.26, 10.3)                            \\
+                      &            & \textit{Mcclenny-Mcclenny} & 1985 1999 & x & 0.0125 & Unidirectional (+) & 1->2 (0.54, 13.3)                           \\ \hline
+        Precipitation & Groundwater level & \textit{Fargo-Fargo} & 1985 1999 & 0.025 & 0.0125 & Bidirectional (-+) & 1->2 (0.1, 1.11) 2->1 (0.33, 8.80)     \\ \hline
+        Streamflow & Groundwater level & \textit{Fargo-Fargo} & 1985 1999 & remplir & r & r & r                                                         \\
+                   &                   & \textit{Fargo-Fargo} & 2002 2011 & 0.0125 & 0.0125 & Bidirectional (++) : both & 1->2 (0.40,17.5) 2->1 (0.48, 21.8)\\
+                   &                   & \textit{Mcclenny-Fargo} & 1985 1999 & 0.0625 & 0.0125 & Undirectional (+) : saturation & 2->1 (0.51, 25.7)         \\ \hline
+    \end{tabularx}
+
+    \caption{CCM with Surrogate in \textit{Okefenokee}, - : weak link, + : strong link, For streamflow and precipitation at Mcclenny only the directoin assumed to be right has been tested}
+    \label{tab:surrogateUS}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabularx}{\textwidth}{@{}
+        >{\raggedright\arraybackslash}p{1.8cm}
+        >{\raggedright\arraybackslash}p{1.8cm}
+        >{\raggedright\arraybackslash}X
+        >{\centering\arraybackslash}p{0.8cm}
+        >{\centering\arraybackslash}p{1.3cm}
+        >{\centering\arraybackslash}p{1.3cm}
+        >{\centering\arraybackslash}p{2.8cm}
+        >{\centering\arraybackslash}p{2.9cm}
+        @{}}
+
+        \hline
+        \textbf{Variable 1} & \textbf{Variable 2} & \textbf{City} & \textbf{Period} & \textbf{P-value 1 $\rightarrow$ 2} & \textbf{P-value 2 $\rightarrow$ 1} & \textbf{Causality link} & \textbf{($\rho_{CCM_{max}}, Z_{score})$} \\ \hline
+
+        Precipitation & Streamflow & \textit{I sur S} -- \textit{F de V} & 2004 2013 & 0.0125 & 0.4875 & Unidirectional (+) & 1->2 (0.35, 7.00) \\ \hline
+
+        Precipitation & Groundwater level & \textit{I sur S} -- \textit{Thor} & 2004 2013 & 0.0125 & 0.2625 & Unidirectional (+) & 1->2 (0.57, 20.6) \\ \hline
+
+        Evapotrans-piration & Streamflow & \textit{I sur S} -- \textit{F de V} & 2004 2013 & 0.0125 & 0.1000 & Unidirectional (+) & 1->2 (0.28, 16.3) \\ \hline
+
+        Evapotrans-piration & Groundwater level & \textit{I sur S} -- \textit{Thor} & 2004 2013 & 0.0125 & 0.0125 & Bidirectional (+-) & 1->2 (0.27, 18.1) \\ \hline
+
+        Streamflow & Groundwater level & \textit{F de V} -- \textit{Thor} & 2004 2013 & 0.0125 & 0.0125 & Bidirectional (-+) : saturation & 1->2 (0.45, 5.22) 2->1 (0.58, 12.7)  \\
+                   &                   & \textit{F de V} -- \textit{Thor} & 2014 2023 & 0.0125 & 0.0125 & Bidirectional (++) : both & 1->2 (0.67, 10.1) 2->1 (0.62, 7.08) \\
+                   &                   & \textit{F de V} -- \textit{Mont} & 2004 2013 & 0.1375 & 0.0500 & None &   \\ 
+                   &                   & \textit{F de V} -- \textit{Entr} & 2004 2013 & 0.0125 & 0.0125 & Bidirectional (0+) : saturation & 1->2 (0.43, -1.76) 2->1 (0.60, 7.78)\\ \hline
+    \end{tabularx}
+
+    \caption{CCM with Surrogate in \textit{Vaucluse} (\textit{Fontaine de Vaucluse} : \textit{F de V}, \textit{I sur S} : \textit{Isles sur la Sorgue}, \textit{Entr} : \textit{Entraigues}, \textit{Mont}: \textit{Monteux}), - : weak link, + : strong link, 0 : no link in reality according to Z-score and non convergence}
+    \label{tab:surrogateVaucluse}
+\end{table}
+
+\hspace{\parindent}
+The tables show that the results can change significantly depending on the period and the place of measurement. However it can be notice than in all cases precipitation and evapotranspiration are always driving the streamflow as well as the groundwater level even though sometimes less strongly in some cases. It can also be notices that there is a not expected link in \textit{Okefenokee}, where the groundwater level seems to influences the precipitation. 
+For the relation between underground and surface waters in \textit{Vaucluse}, it seems that the priviledged relationship is that the groundwater level is driving the streamflow  except for the more recent data that have a bidirectional link equally strong and except for \textit{Monteux} who seems to be totally disconnected from \textit{Fontaine de Vaucluse}.
+In \textit{Okefenokee},  TO COMPLETEEEE
+Surrogate and CCM algorithms with monthly and weekly data based on the results of previous paragraph have also been studied. The results show a similar pvalue of 0.0125 (the minimum) for the causal links weather the data are aggregated in their respective optimal way or not. However the aggregated datas have higher CCM performance but smaller Z-score because the cross corelation between time series is also much higher. 
+
+\subsubsection{Influence strenght}
+
+\hspace{\parindent}
+BLABLA METHOD to get a more accurate evaluation of the influence strength than the $Z_{score}$. Furthermore this method allows to get a dynamic evalutation of the links' strength instead of static. It can be noticed than there is not the same hierarchisation change with the different type of parameters. 
+
+tendance globale :
+pvalue : entraigues > thor > monteux 
+Z score
+influence strenght 
+
+evolution dynamique : effet annuelle/sur plusieurs années 
+
+\subsection{Exploration of scenario}
+
+\subsubsection{Parameter exploration}
+
+en france :
+
+Nothing noticeable for rain pertubation -> groundwater, streamflow pertubation -> groundwater, pet pertubation -> groundwater, pet pertubation -> streamflow car trop hérétique et trop complexe, utile juste pour prévoir ponctuellement 
+Mais remarque intéressante sur rain pertubation -> streamflow et groundwater -> streamflow :: cf mon carnet 
+
+aux us:
+
+TO COMPLETE
+
+\subsubsection{Tipping point}
+
+No tippping points has been detected neither on several year or in one year, could be a good idea to study the stability or to change the window for a year though because there is a kind of movement that seems to reach a minimum a bit further + oscillation during the year 
+
+\section{Discussion and conclusion}
+
+lag, 0 à la remontée et 10 a la descente, pas la meme selon le sol, separation des points/nappe sous terre
+CARRRNEEEEEEEETTTTTTTTTTTTTTtttttttttttttt
+
+\end{document}
