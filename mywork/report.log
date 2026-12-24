@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  27 NOV 2026 12:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  2 DEC 2026 06:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -603,7 +603,7 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 Here is how much of TeX's memory you used:
  11740 strings out of 469040
  187547 string characters out of 5457101
- 637768 words of memory out of 5000000
+ 637855 words of memory out of 5000000
  40609 multiletter control sequences out of 15000+600000
  712720 words of font info for 159 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -612,7 +612,7 @@ Here is how much of TeX's memory you used:
 pdfTeX warning (dest): name{Hfootnote.8} has been referenced but does not exist, replaced by a fixed one
 
  </home/eulalie/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/eulalie/.TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/eulalie/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on report.pdf (17 pages, 3613938 bytes).
+Output written on report.pdf (17 pages, 3614018 bytes).
 PDF statistics:
  347 PDF objects out of 1000 (max. 8388607)
  251 compressed objects within 3 object streams
